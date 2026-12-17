@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>COLOR3D | Tarjetas personalizadas en 3D</title>
+<meta name="description" content="Descubre tarjetas personalizadas impresas en 3D. Diseños originales, colores vibrantes y regalos únicos.">
+
+<style>
+:root {
+    --dark: #151525;
+    --purple: #7555ff;
+    --pink: #ff4e9c;
+    --yellow: #ffcb47;
+    --light: #f7f7fc;
+    --muted: #6b6b80;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, select, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* NAVEGACION */
+
+header {
+    background: rgba(255,255,255,.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px rgba(0,0,0,.06);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.cart-button {
+    background: var(--dark);
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 30px;
+}
+
+/* BOTONES */
+
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 15px 27px;
+    border-radius: 35px;
+    background: var(--purple);
+    color: white;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(117,85,255,.25);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--dark);
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 650px;
+    background: linear-gradient(135deg,#7555ff,#bc65ff,#ff6ba8);
+    color: white;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 0;
+}
+
+.hero h1 {
+    font-size: clamp(40px,5vw,70px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 35px;
+    transform: rotate(3deg);
+    box-shadow: 0 30px 70px rgba(0,0,0,.25);
+}
+
+.floating-label {
+    position: absolute;
+    bottom: -20px;
+    left: -25px;
+    background: white;
+    color: var(--dark);
+    padding: 18px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+}
+
+/* BENEFICIOS */
+
+.benefits {
+    padding: 45px 0;
+    background: white;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.benefit {
+    padding: 20px;
+}
+
+.benefit .icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.benefit h3 {
+    margin-bottom: 8px;
+}
+
+.benefit p {
+    color: var(--muted);
+}
+
+/* SECCIONES */
+
+section {
+    scroll-margin-top: 85px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px,4vw,44px);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+.products-section {
+    padding: 100px 0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+.product {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(0,0,0,.1);
+}
+
+.product-image {
+    position: relative;
+    height: 260px;
+    background: #ece9ff;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product:hover img {
+    transform: scale(1.07);
+}
+
+.badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: var(--yellow);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.product-info {
+    padding: 25px;
+}
+
+.product-info h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    min-height: 52px;
+}
+
+.price {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--purple);
+    margin-bottom: 15px;
+}
+
+.product select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.product button {
+    width: 100%;
+}
+
+/* PERSONALIZACION */
+
+.custom-section {
+    background: var(--dark);
+    color: white;
+    padding: 110px 0;
+}
+
+.custom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.custom-grid img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+.custom-grid h2 {
+    font-size: 42px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.custom-grid p {
+    color: #d3d3e3;
+    margin-bottom: 25px;
+}
+
+.steps {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.steps li {
+    margin-bottom: 15px;
+}
+
+.steps strong {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--purple);
+    margin-right: 10px;
+}
+
+/* GALERIA */
+
+.gallery-section {
+    padding: 100px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* FAQ */
+
+.faq-section {
+    background: white;
+    padding: 100px 0;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+details {
+    background: var(--light);
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+details p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: linear-gradient(120deg,#7555ff,#ff4e9c);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.newsletter h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.newsletter p {
+    margin-bottom: 25px;
+}
+
+.newsletter form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.newsletter input {
+    padding: 15px;
+    border-radius: 30px;
+    border: none;
+    width: min(320px,100%);
+}
+
+.newsletter button {
+    background: var(--dark);
+}
+
+/* FOOTER */
+
+footer {
+    background: #10101d;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+footer h3 {
+    margin-bottom: 18px;
+}
+
+footer p, footer a {
+    color: #b5b5c5;
+}
+
+footer a {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #303045;
+    margin-top: 50px;
+    padding-top: 25px;
+    color: #aaa;
+}
+
+/* CARRITO */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 200;
+    display: none;
+}
+
+.cart-overlay.active {
+    display: block;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(420px,100%);
+    background: white;
+    z-index: 201;
+    transform: translateX(100%);
+    transition: .3s;
+    padding: 30px;
+    overflow-y: auto;
+    box-shadow: -10px 0 35px rgba(0,0,0,.12);
+}
+
+.cart-panel.active {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-cart {
+    border: none;
+    background: #eee;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.cart-item {
+    border-bottom: 1px solid #eee;
+    padding: 17px 0;
+}
+
+.cart-item button {
+    background: transparent;
+    color: #c22;
+    border: 0;
+    margin-top: 5px;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.cart-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* ANIMACIONES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero-content,
+    .custom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .hero-content {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .products-grid,
+    .benefits-grid,
+    .gallery,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 280px;
+    }
+
+    .custom-grid h2 {
+        font-size: 34px;
+    }
+
+    .floating-label {
+        left: 5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+    <nav class="container">
+        <a href="#" class="logo">COLOR<span>3D</span></a>
+
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#personalizar">Personalizar</a>
+            <a href="#galeria">Galería</a>
+            <a href="#faq">FAQ</a>
+        </div>
+
+        <button class="cart-button" id="openCart">
+            🛒 Carrito (<span id="cartCount">0</span>)
+        </button>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+    <div class="container hero-content">
+
+        <div>
+            <h1>Ideas que cobran vida en 3D.</h1>
+
+            <p>
+                Tarjetas únicas, colores increíbles y diseños
+                personalizados para regalar, decorar o sorprender.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#productos" class="btn btn-secondary">
+                    Explorar colección
+                </a>
+
+                <a href="#personalizar" class="btn">
+                    Personaliza la tuya
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=85"
+                alt="Diseño artístico de colores"
+            >
+
+            <div class="floating-label">
+                ✨ Diseños únicos y creativos
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFICIOS -->
+
+<section class="benefits">
+    <div class="container benefits-grid">
+
+        <div class="benefit">
+            <div class="icon">🎨</div>
+            <h3>Colores únicos</h3>
+            <p>Elige la combinación que más te guste.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="icon">🖨️</div>
+            <h3>Impresión 3D</h3>
+            <p>Diseños con volumen y personalidad.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="icon">🎁</div>
+            <h3>Regalos originales</h3>
+            <p>Un detalle diferente para cada ocasión.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRODUCTOS -->
+
+<section class="products-section" id="productos">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <h2>Descubre nuestra colección</h2>
+            <p>
+                Diseños de ejemplo para imaginar tu próxima
+                tarjeta personalizada.
+            </p>
+        </div>
+
+        <div class="products-grid" id="productGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- PERSONALIZACION -->
+
+<section class="custom-section" id="personalizar">
+
+    <div class="container custom-grid">
+
+        <div class="reveal">
+            <img
+                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=85"
+                alt="Materiales y diseño creativo"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="reveal">
+            <h2>Tu idea. Tus colores. Tu diseño.</h2>
+
+            <p>
+                Imagina una tarjeta creada especialmente para ti.
+                Elige colores, añade un nombre y dale un toque único.
+            </p>
+
+            <ul class="steps">
+                <li><strong>1</strong> Escoge tu estilo favorito.</li>
+                <li><strong>2</strong> Selecciona los colores.</li>
+                <li><strong>3</strong> Añade tu toque personal.</li>
+                <li><strong>4</strong> Preparamos tu diseño.</li>
+            </ul>
+
+            <a href="#productos" class="btn">
+                Elegir mi tarjeta
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section class="gallery-section" id="galeria">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <h2>Un mundo lleno de color</h2>
+            <p>
+                Inspiración para diseños creativos y originales.
+            </p>
+        </div>
+
+        <div class="gallery reveal">
+            <img
+                src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=700&q=85"
+                alt="Colores abstractos"
+                loading="lazy"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=700&q=85"
+                alt="Diseño de colores vibrantes"
+                loading="lazy"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=700&q=85"
+                alt="Arte decorativo"
+                loading="lazy"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=700&q=85"
+                alt="Inspiración visual"
+                loading="lazy"
+            >
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+
+<section class="faq-section" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Preguntas frecuentes</h2>
+            <p>Todo lo que necesitas saber sobre el proyecto.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+                <summary>¿Puedo elegir los colores?</summary>
+                <p>
+                    En esta demostración puedes seleccionar
+                    diferentes colores para cada producto.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Las tarjetas están impresas en 3D?</summary>
+                <p>
+                    COLOR3D es una tienda de ejemplo.
+                    Los productos todavía no están disponibles
+                    para su venta real.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Cuánto tarda el envío?</summary>
+                <p>
+                    Los plazos de fabricación y envío se
+                    definirán cuando la tienda esté operativa.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Puedo realizar un pedido?</summary>
+                <p>
+                    De momento puedes probar el carrito,
+                    pero no se procesan compras ni pagos.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+
+    <h2>El color empieza aquí.</h2>
+
+    <p>
+        Descubre nuevas ideas, colecciones y diseños.
+    </p>
+
+    <form id="newsletterForm">
+        <input
+            type="email"
+            id="emailInput"
+            placeholder="Tu correo electrónico"
+            aria-label="Correo electrónico"
+            required
+        >
+
+        <button class="btn" type="submit">
+            Apuntarme
+        </button>
+    </form>
+
+    <p id="newsletterMessage" aria-live="polite"></p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>COLOR3D</h3>
+                <p>
+                    Creatividad, tecnología y color.
+                    Una tienda de demostración creada
+                    para aprender desarrollo web.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explorar</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#productos">Productos</a>
+                <a href="#personalizar">Personalizar</a>
+                <a href="#galeria">Galería</a>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="#faq">Preguntas frecuentes</a>
+                <a href="#productos">Colección</a>
+                <a href="#personalizar">Personalización</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> COLOR3D.
+            Proyecto de demostración.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- CARRITO -->
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-label="Carrito de compra">
+
+    <div class="cart-header">
+        <h2>Tu carrito 🛒</h2>
+
+        <button class="close-cart" id="closeCart" aria-label="Cerrar carrito">
+            ×
+        </button>
+    </div>
+
+    <div id="cartItems">
+        <p>Tu carrito está vacío.</p>
+    </div>
+
+    <div class="cart-total">
+        Total: <span id="cartTotal">0,00 €</span>
+    </div>
+
+    <p class="cart-note">
+        Carrito de demostración. No se realizan pagos reales.
+    </p>
+
+    <button class="btn" id="checkoutButton" style="width:100%;margin-top:20px">
+        Finalizar compra (demo)
+    </button>
+
+</aside>
+
+<script>
+
+/* PRODUCTOS DE EJEMPLO */
+
+const products = [
+    {
+        id: 1,
+        name: "Tarjeta Rainbow",
+        description: "Un diseño alegre con colores vibrantes.",
+        price: 12.99,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 2,
+        name: "Tarjeta Neon",
+        description: "Estilo moderno con colores intensos.",
+        price: 14.99,
+        badge: "Nuevo",
+        image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 3,
+        name: "Tarjeta Art",
+        description: "Un toque artístico y diferente.",
+        price: 16.99,
+        badge: "Especial",
+        image: "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 4,
+        name: "Tarjeta Pastel",
+        description: "Colores suaves y estilo minimalista.",
+        price: 11.99,
+        badge: "Favorito",
+        image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 5,
+        name: "Tarjeta Galaxy",
+        description: "Inspirada en tonos cósmicos.",
+        price: 17.99,
+        badge: "Premium",
+        image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 6,
+        name: "Tarjeta Color Mix",
+        description: "Una explosión de creatividad.",
+        price: 13.99,
+        badge: "Color",
+        image: "https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=700&q=85"
+    }
+];
+
+const colors = [
+    "Multicolor",
+    "Azul",
+    "Rosa",
+    "Morado",
+    "Verde",
+    "Amarillo",
+    "Negro"
+];
+
+let cart = [];
+
+/* MOSTRAR PRODUCTOS */
+
+function renderProducts() {
+    const grid = document.getElementById("productGrid");
+
+    products.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product reveal";
+
+        card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.image}"
+                     alt="Imagen ilustrativa de ${product.name}"
+                     loading="lazy">
+                <span class="badge">${product.badge}</span>
+            </div>
+
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+
+                <div class="price">
+                    ${formatPrice(product.price)}
+                </div>
+
+                <label for="color-${product.id}">
+                    Color:
+                </label>
+
+                <select id="color-${product.id}">
+                    ${colors.map(color =>
+                        `<option value="${color}">${color}</option>`
+                    ).join("")}
+                </select>
+
+                <button class="btn" data-product="${product.id}">
+                    Añadir al carrito
+                </button>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    document.querySelectorAll("[data-product]").forEach(button => {
+        button.addEventListener("click", () => {
+            const id = Number(button.dataset.product);
+            addToCart(id);
+        });
+    });
+}
+
+/* FORMATO DE PRECIOS */
+
+function formatPrice(value) {
+    return new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR"
+    }).format(value);
+}
+
+/* AÑADIR AL CARRITO */
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+
+    if (!product) return;
+
+    const color = document.getElementById(`color-${id}`).value;
+
+    const existing = cart.find(item =>
+        item.id === id && item.color === color
+    );
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            color: color,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+    openCart();
+}
+
+/* DIBUJAR CARRITO */
+
+function renderCart() {
+    const container = document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "Tu carrito está vacío.";
+        container.appendChild(empty);
+    }
+
+    cart.forEach((item, index) => {
+        const element = document.createElement("div");
+        element.className = "cart-item";
+
+        const title = document.createElement("h4");
+        title.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.textContent =
+            `${item.color} · Cantidad: ${item.quantity}`;
+
+        const subtotal = document.createElement("strong");
+        subtotal.textContent =
+            formatPrice(item.price * item.quantity);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Eliminar";
+
+        remove.addEventListener("click", () => {
+            cart.splice(index, 1);
+            renderCart();
+        });
+
+        element.append(title, description, subtotal, document.createElement("br"), remove);
+        container.appendChild(element);
+    });
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    const count = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    document.getElementById("cartTotal").textContent =
+        formatPrice(total);
+
+    document.getElementById("cartCount").textContent = count;
+}
+
+/* ABRIR Y CERRAR CARRITO */
+
+function openCart() {
+    document.getElementById("cartPanel").classList.add("active");
+    document.getElementById("cartOverlay").classList.add("active");
+}
+
+function closeCart() {
+    document.getElementById("cartPanel").classList.remove("active");
+    document.getElementById("cartOverlay").classList.remove("active");
+}
+
+document.getElementById("openCart").addEventListener("click", openCart);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeCart();
+});
+
+/* COMPRA DE DEMOSTRACION */
+
+document.getElementById("checkoutButton").addEventListener("click", () => {
+    if (cart.length === 0) {
+        alert("Primero añade algún producto al carrito.");
+        return;
+    }
+
+    alert(
+        "¡Has completado una compra de demostración!\n\n" +
+        "Todavía no se realizan pagos ni pedidos reales."
+    );
+});
+
+/* FORMULARIO DEMO */
+
+document.getElementById("newsletterForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    document.getElementById("newsletterMessage").textContent =
+        "¡Gracias! Este formulario es una demostración y no guarda tu correo.";
+
+    event.target.reset();
+});
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.1
+});
+
+function startAnimations() {
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+}
+
+/* INICIAR WEB */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderProducts();
+renderCart();
+startAnimations();
+
+</script>
+
+</body>
+</html>
